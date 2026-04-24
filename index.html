@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legado Branding | Receita Orgânica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@300;400;500;600;700&family=Petrona:ital,wght@0,300;0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Bianca';
+      src: url('./BiancaScript.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    :root {
+      --preto: #1A1A1A;
+      --cinza-escuro: #2C2C2C;
+      --cinza-medio: #4A4A4A;
+      --laranja: #E05A1C;
+      --laranja-suave: #C4724A;
+      --branco: #F5F1EB;
+      --branco-suave: rgba(245, 241, 235, 0.6);
+      
+      --fonte-titulo: 'Rokkitt', serif;
+      --fonte-corpo: 'Petrona', serif;
+      --fonte-label: 'DM Sans', sans-serif;
+      --fonte-ceifada: 'Bianca', cursive;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--preto);
+      color: var(--branco);
+      font-family: var(--fonte-corpo);
+      line-height: 1.6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Tipografia Genérica */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--fonte-titulo);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .letra-ceifada {
+      font-family: var(--fonte-ceifada);
+      color: var(--laranja);
+      font-size: 1.5em;
+      font-weight: normal;
+      display: inline-block;
+      line-height: 0.8;
+      margin-right: -0.35em;
+      transform: translateY(0.15em);
+    }
+
+    .tag {
+      font-family: var(--fonte-label);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--laranja-suave);
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .destaque-laranja {
+      color: var(--laranja);
+    }
+
+    .italico {
+      font-style: italic;
+    }
+
+    /* Layout Principal */
+    .ato {
+      position: relative;
+      padding: 6rem 5%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--cinza-medio);
+    }
+    .ato:last-child {
+      border-bottom: none;
+    }
+
+    .slide {
+      margin-bottom: 10rem;
+      max-width: 1200px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .slide:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Background Animado (The Infinite Grid - Adaptado) */
+    #grid-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: -2;
+      background-color: var(--preto);
+      background-image: 
+        linear-gradient(to right, rgba(224, 90, 28, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(224, 90, 28, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: scrollGrid 30s linear infinite;
+    }
+    #grid-glow {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: -1;
+      background-image: 
+        linear-gradient(to right, rgba(224, 90, 28, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(224, 90, 28, 0.15) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: scrollGrid 30s linear infinite;
+      mask-image: radial-gradient(300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), black, transparent);
+      -webkit-mask-image: radial-gradient(300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), black, transparent);
+      pointer-events: none;
+    }
+    @keyframes scrollGrid {
+      0% { background-position: 0 0; }
+      100% { background-position: 40px 40px; }
+    }
+
+    /* Animações de Entrada */
+    .animate-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .animate-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .delay-1 { transition-delay: 0.2s; }
+    .delay-2 { transition-delay: 0.4s; }
+    .delay-3 { transition-delay: 0.6s; }
+    .delay-4 { transition-delay: 0.8s; }
+
+    /* Barra de Progresso */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--cinza-escuro);
+      z-index: 1000;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--laranja-suave), var(--laranja));
+      width: 0%;
+      transition: width 0.1s;
+    }
+    .nav-wrapper {
+      position: fixed;
+      top: 20px;
+      right: 5%;
+      z-index: 1000;
+    }
+    .ato-indicator {
+      font-family: var(--fonte-label);
+      font-size: 0.8rem;
+      color: var(--branco-suave);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      mix-blend-mode: difference;
+      background: transparent;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+    .ato-indicator::after {
+      content: ' ▼';
+      font-size: 0.6rem;
+      vertical-align: middle;
+      margin-left: 5px;
+    }
+    .nav-wrapper:hover .ato-indicator {
+      background: var(--cinza-escuro);
+      color: var(--branco);
+      mix-blend-mode: normal;
+    }
+    .fast-travel-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: var(--cinza-escuro);
+      border: 1px solid var(--cinza-medio);
+      border-radius: 8px;
+      padding: 0.5rem 0;
+      display: flex;
+      flex-direction: column;
+      min-width: 250px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .nav-wrapper:hover .fast-travel-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .fast-travel-menu a {
+      color: var(--branco-suave);
+      text-decoration: none;
+      padding: 0.8rem 1.5rem;
+      font-family: var(--fonte-label);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+    .fast-travel-menu a:hover {
+      background: rgba(224, 90, 28, 0.1);
+      color: var(--laranja);
+    }
+
+    /* CTA Flutuante */
+    .cta-flutuante {
+      position: fixed;
+      bottom: 30px;
+      right: 5%;
+      background: var(--laranja);
+      color: var(--preto);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-family: var(--fonte-label);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      box-shadow: 0 10px 20px rgba(224, 90, 28, 0.3);
+      text-decoration: none;
+    }
+    .cta-flutuante.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .cta-flutuante:hover {
+      background: #f16d30;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px rgba(224, 90, 28, 0.4);
+    }
+
+    /* Cards Genéricos */
+    .card {
+      background: var(--cinza-escuro);
+      border: 1px solid var(--cinza-medio);
+      border-radius: 12px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--laranja-suave);
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--laranja);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .box-destaque {
+      background: rgba(224, 90, 28, 0.1);
+      border-left: 4px solid var(--laranja);
+      padding: 2rem;
+      border-radius: 0 12px 12px 0;
+      margin-top: 3rem;
+    }
+    .box-destaque p {
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+
+    /* --- SLIDES ESPECÍFICOS --- */
+
+    /* Slide 1 - Capa */
+    .slide-capa {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+    }
+    .logo-placeholder {
+      font-family: var(--fonte-titulo);
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+      color: var(--branco);
+    }
+    .logo-placeholder span {
+      color: var(--laranja);
+    }
+    .slide-capa h1 {
+      font-size: 6rem;
+      margin-bottom: 1.5rem;
+    }
+    .slide-capa p.subtitle {
+      font-size: 1.8rem;
+      color: var(--branco-suave);
+      max-width: 800px;
+      margin-bottom: 4rem;
+    }
+    .slide-capa .author {
+      font-family: var(--fonte-label);
+      font-size: 1rem;
+      color: var(--branco);
+    }
+    .slide-capa .tagline {
+      margin-top: 2rem;
+      font-style: italic;
+      color: var(--laranja-suave);
+      opacity: 0.8;
+    }
+
+    /* Slide 2 - Quem é Kaio */
+    .perfil-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .perfil-grid > div {
+      min-width: 0;
+    }
+    .foto-placeholder {
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cinza-escuro), var(--cinza-medio));
+      border: 2px solid var(--laranja-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fonte-label);
+      color: var(--branco-suave);
+    }
+    .perfil-grid h2 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+    .perfil-grid p {
+      font-size: 1.3rem;
+      color: var(--branco-suave);
+      margin-bottom: 2rem;
+    }
+    /* Logo Carousel */
+    .logo-carousel-wrapper {
+      width: 100%;
+      overflow: hidden;
+      margin-top: 1.5rem;
+      margin-bottom: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--cinza-medio);
+      position: relative;
+    }
+    .logo-carousel-wrapper::before,
+    .logo-carousel-wrapper::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 40px;
+      height: 100%;
+      z-index: 2;
+    }
+    .logo-carousel-wrapper::before {
+      left: 0;
+      background: linear-gradient(to right, var(--preto) 0%, transparent 100%);
+    }
+    .logo-carousel-wrapper::after {
+      right: 0;
+      background: linear-gradient(to left, var(--preto) 0%, transparent 100%);
+    }
+    .logo-carousel-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: scrollCarousel 40s linear infinite;
+    }
+    .logo-carousel-track.reverse {
+      animation: scrollCarouselReverse 40s linear infinite;
+    }
+    .logo-carousel-track + .logo-carousel-track {
+      margin-top: 2rem;
+    }
+    .logo-carousel-track:hover {
+      animation-play-state: paused;
+    }
+    .logo-slide {
+      width: 160px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 1rem;
+    }
+    .logo-slide img {
+      max-width: 100%;
+      max-height: 40px;
+      opacity: 0.5;
+      filter: grayscale(100%);
+      transition: all 0.3s ease;
+    }
+    .logo-slide img:hover {
+      opacity: 1;
+      filter: grayscale(0%);
+    }
+    .logo-carousel-wrapper.full-width-carousel {
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      margin-right: calc(-50vw + 50%);
+      padding: 3rem 0;
+      margin-top: 4rem;
+      border-top: none;
+      background: transparent;
+    }
+    .logo-carousel-wrapper.full-width-carousel::before,
+    .logo-carousel-wrapper.full-width-carousel::after {
+      width: 15vw;
+    }
+    @keyframes scrollCarousel {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes scrollCarouselReverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .frase-impacto {
+      font-size: 1.8rem;
+      font-family: var(--fonte-titulo);
+      color: var(--laranja);
+    }
+
+    /* Slide 3 - Funil de Branding */
+    .funil-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 4rem 0;
+    }
+    .funil-estagio {
+      width: 100%;
+      max-width: 600px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      background: var(--cinza-escuro);
+      text-align: center;
+      font-family: var(--fonte-label);
+      font-weight: 600;
+      letter-spacing: 2px;
+      cursor: crosshair;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+    .funil-estagio:nth-child(1) { width: 100%; background: #2A2A2A; }
+    .funil-estagio:nth-child(2) { width: 85%; background: #333333; }
+    .funil-estagio:nth-child(3) { width: 70%; background: #3D3D3D; }
+    .funil-estagio:nth-child(4) { width: 55%; background: #4A4A4A; }
+    .funil-estagio:nth-child(5) { width: 40%; background: var(--laranja); color: var(--preto); }
+    
+    .funil-estagio .hover-text {
+      position: absolute;
+      top: 50%;
+      left: 110%;
+      transform: translateY(-50%);
+      width: 250px;
+      background: var(--preto);
+      border: 1px solid var(--cinza-medio);
+      padding: 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--branco-suave);
+      font-family: var(--fonte-corpo);
+      letter-spacing: normal;
+      text-align: left;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, left 0.3s;
+      z-index: 10;
+    }
+    .funil-estagio:hover .hover-text {
+      opacity: 1;
+      left: 105%;
+    }
+    .funil-estagio:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    /* Slide 4 - Gráficos */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    .grafico-wrapper {
+      height: 250px;
+      background: var(--preto);
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      overflow: hidden;
+    }
+    .svg-grafico { width: 100%; height: 100%; overflow: visible; }
+    .svg-path { fill: none; stroke-width: 1.5; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 2s ease-in-out; }
+    .in-view .svg-path { stroke-dashoffset: 0; }
+    .svg-path-dashed { fill: none; stroke: var(--laranja-suave); stroke-width: 1.5; stroke-dasharray: 4, 4; opacity: 0; transition: opacity 1s ease-in-out 1.5s; }
+    .in-view .svg-path-dashed { opacity: 1; }
+    .svg-dot { opacity: 0; transition: opacity 0.5s ease-in-out 1.5s; }
+    .in-view .svg-dot { opacity: 1; }
+    .grafico-label {
+      font-family: var(--fonte-label);
+      font-weight: 500;
+      color: var(--branco-suave);
+    }
+
+    /* Slide 5 - Venn */
+    .venn-container {
+      position: relative;
+      width: 440px;
+      height: 440px;
+      margin: 4rem auto;
+    }
+    .venn-circle {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fonte-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: all 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    .venn-1 {
+      top: 0;
+      left: 50%;
+      margin-left: -130px;
+      border: 2px solid var(--laranja);
+      background: rgba(224, 90, 28, 0.1);
+      align-items: flex-start;
+      padding-top: 30px;
+    }
+    .venn-2 {
+      bottom: 10px;
+      left: 10px;
+      border: 2px solid var(--cinza-medio);
+      background: rgba(74, 74, 74, 0.3);
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding-bottom: 55px;
+      padding-left: 40px;
+    }
+    .venn-3 {
+      bottom: 10px;
+      right: 10px;
+      border: 2px solid var(--laranja-suave);
+      background: rgba(196, 114, 74, 0.2);
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding-bottom: 55px;
+      padding-right: 40px;
+    }
+    .in-view .venn-circle {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .venn-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--fonte-label);
+      font-weight: 700;
+      color: var(--branco);
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: opacity 1s ease 1s;
+    }
+    .in-view .venn-center { opacity: 1; }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    /* Slide 6 - Caminhos Visuais */
+    .caminhos-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+    .caminho-rota { display: flex; align-items: center; justify-content: space-between; background: var(--cinza-escuro); border-radius: 8px; padding: 1.5rem; border-left: 3px solid var(--cinza-medio); transition: all 0.3s ease; }
+    .caminho-rota:hover { border-left-color: var(--laranja); transform: translateX(5px); }
+    .caminho-passo { text-align: center; flex: 1; font-size: 0.9rem; color: var(--branco-suave); }
+    .caminho-passo.highlight { color: var(--preto); background: var(--laranja); padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600; box-shadow: 0 4px 15px rgba(224, 90, 28, 0.4); }
+    .caminho-seta { color: var(--cinza-medio); margin: 0 1rem; font-weight: bold; }
+
+    /* Slide 7 - Funil Lateral */
+    .funil-lateral { display: flex; flex-direction: column; height: 100%; justify-content: center; gap: 5px; }
+    .funil-layer { background: var(--laranja); color: var(--preto); font-family: var(--fonte-label); font-weight: bold; text-align: center; padding: 1rem; border-radius: 4px; margin: 0 auto; transition: all 0.5s ease; display: flex; flex-direction: column; justify-content: center; }
+    .fl-topo { width: 100%; background: var(--laranja); height: 100px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+    .fl-meio { width: 70%; background: var(--laranja-suave); height: 80px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+    .fl-fundo { width: 40%; background: var(--cinza-medio); height: 60px; color: var(--branco); border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+
+    /* Slide 7 - Barras Horizontais */
+    .barras-container {
+      margin-top: 4rem;
+    }
+    .barra-item {
+      margin-bottom: 2.5rem;
+    }
+    .barra-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      font-family: var(--fonte-label);
+    }
+    .barra-titulo { font-weight: 600; font-size: 1.1rem; }
+    .barra-desc { color: var(--branco-suave); font-size: 0.9rem; }
+    .barra-bg {
+      width: 100%;
+      height: 24px;
+      background: var(--cinza-escuro);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .barra-fill {
+      height: 100%;
+      width: 0;
+      background: var(--laranja);
+      border-radius: 12px;
+      transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .in-view .barra-fill[data-width="60"] { width: 60%; transition-delay: 0s; }
+    .in-view .barra-fill[data-width="30"] { width: 30%; background: var(--laranja-suave); transition-delay: 0.2s; }
+    .in-view .barra-fill[data-width="10"] { width: 10%; background: var(--cinza-medio); transition-delay: 0.4s; }
+    
+    .alerta-erro {
+      background: rgba(255, 50, 50, 0.1);
+      border-left: 4px solid #ff4444;
+      padding: 1.5rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 3rem;
+    }
+    .alerta-erro p { color: #ffaaaa; }
+
+    /* Slide 8 - Tabela Animada */
+    .tabela-funil {
+      width: 100%;
+      margin-top: 3rem;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+    }
+    .tabela-funil tr {
+      background: var(--cinza-escuro);
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.5s ease;
+    }
+    .in-view .tabela-funil tr {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .in-view .tabela-funil tr:nth-child(1) { transition-delay: 0.1s; }
+    .in-view .tabela-funil tr:nth-child(2) { transition-delay: 0.3s; }
+    .in-view .tabela-funil tr:nth-child(3) { transition-delay: 0.5s; }
+    .in-view .tabela-funil tr:nth-child(4) { transition-delay: 0.7s; }
+    
+    .tabela-funil td, .tabela-funil th {
+      padding: 1.5rem;
+      text-align: left;
+    }
+    .tabela-funil td:first-child {
+      border-radius: 8px 0 0 8px;
+      font-weight: bold;
+      color: var(--laranja);
+    }
+    .tabela-funil td:last-child {
+      border-radius: 0 8px 8px 0;
+      color: var(--branco-suave);
+    }
+
+    /* Slide 9 - Sistema NIMO */
+    .nimo-engine { display: flex; align-items: center; justify-content: space-between; margin: 4rem 0; position: relative; }
+    .nimo-engine::before { content: ''; position: absolute; top: 35px; left: 0; width: 100%; height: 4px; background: var(--cinza-medio); z-index: 0; }
+    .nimo-module { position: relative; z-index: 1; background: var(--cinza-escuro); border: 2px solid var(--laranja); border-radius: 12px; padding: 1.5rem; width: 22%; text-align: center; transition: all 0.4s ease; display: flex; flex-direction: column; align-items: center; }
+    .nimo-module:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(224, 90, 28, 0.3); background: var(--preto); }
+    .nimo-letter { width: 50px; height: 50px; background: var(--laranja); color: var(--preto); font-size: 1.5rem; font-weight: bold; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; box-shadow: 0 0 15px rgba(224, 90, 28, 0.5); }
+    .nimo-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 0.5rem; color: var(--branco); font-family: var(--fonte-label); }
+    .nimo-desc { font-size: 0.85rem; color: var(--branco-suave); line-height: 1.4; }
+    .nimo-titulo {
+      font-family: var(--fonte-label);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .nimo-desc {
+      font-size: 0.9rem;
+      color: var(--branco-suave);
+    }
+    .hierarquia-lista {
+      margin-top: 2rem;
+      padding-left: 2rem;
+      border-left: 2px solid var(--cinza-medio);
+      list-style-type: none;
+    }
+    .hierarquia-lista li {
+      position: relative;
+      margin-bottom: 1rem;
+      color: var(--branco-suave);
+    }
+    .hierarquia-lista li::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 12px;
+      width: 1.5rem;
+      height: 2px;
+      background: var(--cinza-medio);
+    }
+    .hierarquia-lista li:first-child {
+      color: var(--laranja);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    .hierarquia-lista li:first-child::before {
+      background: var(--laranja);
+    }
+
+    /* Slide 10 - Ciclos */
+    .grafico-ciclo {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      margin-top: 1.5rem;
+    }
+    .grafico-ciclo path {
+      fill: none;
+      stroke-width: 1.5;
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      transition: stroke-dashoffset 2.5s ease-in-out;
+    }
+    .in-view .grafico-ciclo path {
+      stroke-dashoffset: 0;
+    }
+    .grafico-ciclo circle {
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out 2s;
+    }
+    .in-view .grafico-ciclo circle {
+      opacity: 1;
+    }
+    .path-errado { stroke: #ff4444; }
+    .dot-errado { fill: #ff4444; }
+    .path-certo { stroke: var(--laranja); }
+    .dot-certo { fill: var(--laranja); }
+
+    /* Slide 11 - Formulário Interativo */
+    .quiz-container { max-width: 800px; margin: 3rem auto; }
+    .quiz-step { background: var(--cinza-escuro); border: 1px solid var(--cinza-medio); border-radius: 12px; padding: 2.5rem; margin-bottom: 2rem; opacity: 0.3; pointer-events: none; transition: all 0.5s ease; transform: translateY(20px); display: none; }
+    .quiz-step.active { display: block; opacity: 1; pointer-events: auto; border-color: var(--laranja); transform: translateY(0); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .quiz-step.completed { display: block; opacity: 0.5; pointer-events: none; border-color: var(--cinza-medio); transform: translateY(0); }
+    .quiz-question { font-size: 1.2rem; font-family: var(--fonte-titulo); margin-bottom: 2rem; color: var(--branco); }
+    .quiz-slider-container { display: flex; flex-direction: column; gap: 1rem; }
+    .quiz-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--branco-suave); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 24px; width: 24px; border-radius: 50%; background: var(--laranja); cursor: pointer; margin-top: -10px; box-shadow: 0 0 10px rgba(224,90,28,0.5); }
+    input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: var(--cinza-medio); border-radius: 2px; }
+    input[type=range]:focus { outline: none; }
+    .quiz-result { display: none; margin-top: 3rem; }
+    .quiz-result.visible { display: block; animation: fadeInUp 0.8s forwards; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    
+    /* Slide 13 - Timeline */
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin: 4rem 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--cinza-medio);
+      z-index: 0;
+    }
+    .timeline-item {
+      position: relative;
+      z-index: 1;
+      width: 22%;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+    .in-view .timeline-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .in-view .timeline-item:nth-child(1) { transition-delay: 0.1s; }
+    .in-view .timeline-item:nth-child(2) { transition-delay: 0.3s; }
+    .in-view .timeline-item:nth-child(3) { transition-delay: 0.5s; }
+    .in-view .timeline-item:nth-child(4) { transition-delay: 0.7s; }
+    
+    .timeline-dot {
+      width: 40px;
+      height: 40px;
+      background: var(--preto);
+      border: 2px solid var(--laranja);
+      border-radius: 50%;
+      margin: 0 auto 1.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fonte-label);
+      font-weight: bold;
+      color: var(--laranja);
+      transition: background 0.3s ease;
+    }
+    .timeline-item:hover .timeline-dot {
+      background: var(--laranja);
+      color: var(--preto);
+    }
+    .timeline-content h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .timeline-content p {
+      font-size: 0.85rem;
+      color: var(--branco-suave);
+      text-align: center;
+    }
+    .timeline-prazo {
+      display: block;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--laranja-suave);
+      margin-bottom: 0.5rem;
+      font-family: var(--fonte-label);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Brand System Grid */
+    .brand-system-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .bs-item {
+      background: rgba(44, 44, 44, 0.5);
+      border: 1px solid var(--cinza-medio);
+      border-radius: 8px;
+      padding: 1.5rem;
+      border-left: 3px solid var(--laranja-suave);
+      transition: all 0.3s ease;
+    }
+    .bs-item:hover {
+      border-left-color: var(--laranja);
+      background: var(--cinza-escuro);
+      transform: translateX(5px);
+    }
+    .bs-item h5 {
+      font-size: 1.1rem;
+      color: var(--branco);
+      margin-bottom: 0.5rem;
+    }
+    .bs-item p {
+      font-size: 0.85rem;
+      color: var(--branco-suave);
+    }
+
+    /* Slide 12 - Cases */
+    .case-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: var(--branco);
+    }
+    .case-setor {
+      font-family: var(--fonte-label);
+      font-size: 0.8rem;
+      color: var(--laranja-suave);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    .case-item {
+      margin-bottom: 1rem;
+    }
+    .case-item strong {
+      display: block;
+      color: var(--branco);
+      font-family: var(--fonte-label);
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+    .case-item p {
+      color: var(--branco-suave);
+      font-size: 0.95rem;
+    }
+
+    /* Slide 12 - A Ponte */
+    .slide-ponte {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 60vh;
+    }
+    .slide-ponte h2 {
+      font-size: 4rem;
+      color: var(--laranja);
+      margin-bottom: 2rem;
+      max-width: 900px;
+    }
+
+    /* Slides 13, 14, 15 - Proposta */
+    .proposta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      margin-top: 3rem;
+    }
+    .proposta-lista {
+      list-style: none;
+    }
+    .proposta-lista li {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    .proposta-lista li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--laranja);
+      font-family: var(--fonte-label);
+    }
+    .proposta-meta {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--cinza-medio);
+    }
+    .meta-item {
+      font-family: var(--fonte-label);
+    }
+    .meta-item span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--branco-suave);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .meta-item strong {
+      font-size: 1.5rem;
+      color: var(--laranja);
+    }
+
+    .resumo-tabela {
+      background: var(--cinza-escuro);
+      border-radius: 12px;
+      padding: 3rem;
+      margin-top: 3rem;
+    }
+    .resumo-linha {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--cinza-medio);
+      font-size: 1.2rem;
+    }
+    .resumo-linha:last-of-type {
+      border-bottom: none;
+    }
+    .resumo-total {
+      margin-top: 1rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--laranja);
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--laranja);
+      display: flex;
+      justify-content: space-between;
+    }
+    .btn-final {
+      display: inline-block;
+      background: var(--laranja);
+      color: var(--preto);
+      text-decoration: none;
+      padding: 1.2rem 3rem;
+      border-radius: 50px;
+      font-family: var(--fonte-label);
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-top: 3rem;
+      transition: all 0.3s ease;
+    }
+    .btn-final:hover {
+      background: #f16d30;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(224, 90, 28, 0.4);
+    }
+
+    /* Slide 16 - Encerramento */
+    .slide-encerra {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 80vh;
+    }
+    .slide-encerra h2 {
+      font-size: 4rem;
+      margin: 3rem 0;
+      color: var(--branco);
+      max-width: 800px;
+    }
+    .contato-links {
+      margin-top: 3rem;
+      display: flex;
+      gap: 2rem;
+      font-family: var(--fonte-label);
+    }
+    .contato-links a {
+      color: var(--laranja-suave);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .contato-links a:hover {
+      color: var(--laranja);
+    }
+
+    /* Typography Basics */
+    h2 { font-size: 3rem; margin-bottom: 1rem; }
+    p.subtitle { font-size: 1.4rem; color: var(--branco-suave); margin-bottom: 2rem; }
+
+    /* Refinamento Slide 3 - Funil Circular */
+    .concentric-container { display: flex; flex-direction: column; align-items: center; }
+    .concentric-funnel { position: relative; width: 350px; height: 350px; margin: 0 auto; }
+    .ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; display: flex; align-items: flex-start; justify-content: center; font-family: var(--fonte-label); font-weight: 600; font-size: 0.75rem; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease; border: 1px solid var(--cinza-medio); }
+    .ring:hover { filter: brightness(1.2); z-index: 10 !important; }
+    .r-indicacao { width: 350px; height: 350px; background: #222; z-index: 1; padding-top: 15px; color: var(--branco-suave); }
+    .r-consciencia { width: 280px; height: 280px; background: #2A2A2A; z-index: 2; padding-top: 15px; color: var(--branco-suave); }
+    .r-consideracao { width: 210px; height: 210px; background: #333; z-index: 3; padding-top: 15px; color: var(--branco); }
+    .r-retencao { width: 140px; height: 140px; background: var(--laranja-suave); z-index: 4; padding-top: 15px; color: var(--preto); border: none; }
+    .r-compra { width: 70px; height: 70px; background: var(--laranja); z-index: 5; display: flex; align-items: center; justify-content: center; padding-top: 0; color: var(--preto); border: none; font-size: 0.7rem; }
+    .ring .tooltip { position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%); width: 200px; background: var(--preto); border: 1px solid var(--laranja-suave); color: var(--branco); padding: 0.8rem; border-radius: 8px; font-size: 0.8rem; opacity: 0; pointer-events: none; transition: opacity 0.3s; text-transform: none; font-family: var(--fonte-corpo); letter-spacing: normal; box-shadow: 0 4px 15px rgba(0,0,0,0.5); font-weight: normal; }
+    .ring:hover .tooltip { opacity: 1; }
+    .funil-cards-right { display: flex; flex-direction: column; gap: 1rem; }
+    .funil-card-item { background: var(--cinza-escuro); border-left: 3px solid var(--cinza-medio); padding: 1.5rem; border-radius: 8px; text-align: left; margin-bottom: 0; width: 100%; }
+    .funil-card-item h4 { color: var(--laranja-suave); margin-bottom: 0.3rem; }
+    
+    /* Slide 11 - Delays */
+    .pergunta-delay-1 { transition-delay: 0.6s; }
+    .pergunta-delay-2 { transition-delay: 1.2s; }
+    .pergunta-delay-3 { transition-delay: 1.8s; }
+    .pergunta-delay-4 { transition-delay: 2.6s; }
+
+    /* Slide 13B - Grade 2x2 */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .card-entrega {
+      background: var(--cinza-escuro);
+      border: 1px solid var(--cinza-medio);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: all 0.3s ease;
+    }
+    .card-entrega:hover {
+      border-color: var(--laranja);
+      transform: translateY(-5px);
+    }
+    .card-entrega svg {
+      width: 32px;
+      height: 32px;
+      color: var(--laranja);
+    }
+    .tags-laranja {
+      font-family: var(--fonte-label);
+      font-size: 0.8rem;
+      color: var(--laranja-suave);
+      margin-top: auto;
+    }
+
+    /* Slide 13C - Estrutura da Jornada */
+    .jornada-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 4rem;
+      max-width: 900px;
+    }
+    .jornada-block {
+      background: var(--cinza-escuro);
+      border-radius: 12px;
+      padding: 2.5rem;
+      position: relative;
+    }
+    .jornada-block.fase-1 {
+      border-left: 4px solid var(--laranja);
+    }
+    .jornada-block.fase-2 {
+      border-left: 4px solid var(--laranja-suave);
+    }
+    .badge-top {
+      position: absolute;
+      top: -12px;
+      left: 2rem;
+      font-family: var(--fonte-label);
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .badge-top.laranja { background: var(--laranja); color: var(--preto); }
+    .badge-top.cinza { background: var(--cinza-medio); color: var(--branco); }
+    .jornada-block h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .jornada-block .duracao {
+      position: absolute;
+      top: 2.5rem;
+      right: 2.5rem;
+      font-family: var(--fonte-label);
+      color: var(--laranja-suave);
+      font-weight: bold;
+    }
+    .lista-horizontal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      font-family: var(--fonte-label);
+      font-size: 0.9rem;
+      color: var(--branco-suave);
+    }
+    .lista-horizontal span:not(:last-child)::after {
+      content: ' • ';
+      color: var(--laranja);
+      margin-left: 1rem;
+    }
+    .linha-conectora {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0 1rem 2rem;
+    }
+    .linha-vertical {
+      width: 4px;
+      height: 40px;
+      background: var(--laranja);
+      position: relative;
+    }
+    .linha-vertical::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: -4px;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 6px solid var(--laranja);
+    }
+
+    /* Slide 13D - Tabela de Preços Clean */
+    .clean-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+      align-items: stretch;
+    }
+    .clean-pricing-card {
+      background: transparent;
+      border: 1px solid var(--cinza-medio);
+      border-radius: 8px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+    .clean-pricing-card:hover {
+      border-color: var(--laranja-suave);
+    }
+    .clean-pricing-card.destaque {
+      border-color: var(--laranja);
+      background: rgba(224, 90, 28, 0.05);
+      position: relative;
+    }
+    .clean-pricing-card h3 {
+      font-size: 1.3rem;
+      color: var(--branco);
+      margin-bottom: 0.5rem;
+    }
+    .clean-pricing-card .valor {
+      font-family: var(--fonte-label);
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--laranja);
+      margin: 1.5rem 0;
+    }
+    .clean-pricing-card .desc {
+      font-size: 0.9rem;
+      color: var(--branco-suave);
+      flex-grow: 1;
+    }
+    .clean-pricing-card .divisor {
+      height: 1px;
+      background: var(--cinza-medio);
+      margin: 1.5rem 0;
+    }
+    .badge-recomendado {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--laranja);
+      color: var(--preto);
+      font-family: var(--fonte-label);
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+      letter-spacing: 1px;
+    }
+
+    /* Responsividade */
+    @media (max-width: 992px) {
+      .perfil-grid, .grid-2, .grid-3, .grid-4, .nimo-container, .proposta-grid, .grid-2x2, .clean-pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .slide-capa h1 { font-size: 4rem; }
+      h2 { font-size: 2.2rem; }
+      .slide-ponte h2 { font-size: 2.5rem; }
+      .slide-encerra h2 { font-size: 2.5rem; }
+      .funil-estagio .hover-text {
+        position: relative;
+        left: 0 !important;
+        top: 0;
+        transform: none;
+        width: 100%;
+        margin-top: 1rem;
+        opacity: 1;
+        display: none;
+      }
+      .funil-estagio:hover .hover-text {
+        display: block;
+      }
+      .ato { padding: 4rem 5%; }
+      .timeline { flex-direction: column; }
+      .timeline::before {
+        top: 0; left: 20px; width: 2px; height: 100%;
+      }
+      .timeline-item { width: 100%; display: flex; text-align: left; margin-bottom: 2rem; }
+      .timeline-dot { margin: 0 1.5rem 0 0; flex-shrink: 0; }
+      .timeline-content h4, .timeline-content p, .timeline-prazo { text-align: left; }
+      .brand-system-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="grid-bg"></div>
+  <div id="grid-glow"></div>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="nav-wrapper">
+    <div class="ato-indicator" id="atoIndicator">ATO 1 / ABERTURA (SLIDES 1-2)</div>
+    <div class="fast-travel-menu">
+      <a href="#ato-1">Ato 1 / Abertura</a>
+      <a href="#ato-2">Ato 2 / A Aula</a>
+      <a href="#ato-3">Ato 3 / A Ponte</a>
+      <a href="#ato-4">Ato 4 / A Proposta</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ATO 1: ABERTURA EMOCIONAL -->
+    <section class="ato" id="ato-1" data-nome="ATO 1 / ABERTURA (SLIDES 1-2)">
+      <div class="slide slide-capa animate-up">
+        <div class="logo-placeholder"><img src="logo legado.png" alt="Legado Branding" style="max-height: 60px;"></div>
+        <h1><span class="letra-ceifada">R</span>eceita Orgânica</h1>
+        <p class="subtitle">Os 6 pilares para transformar sua marca em canal de aquisição.</p>
+        <p class="author">Kaio Veiga | Legado Branding</p>
+        <p class="tagline">Your Brand, Your Legacy.</p>
+      </div>
+
+      <div class="slide animate-up delay-1">
+        <div class="perfil-grid">
+          <div class="foto-placeholder" style="overflow: hidden;">
+            <img src="foto kaio.png" alt="Kaio Veiga" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div>
+            <h2>Antes da aula, quem está falando com você.</h2>
+            <p>Kaio Veiga é fundador da Legado Branding, estúdio de diferenciação de marcas baseado em Americana, SP. Nos últimos anos trabalhou com empresas que eram boas no que faziam mas invisíveis para o mercado — e revelou o que as tornava únicas.</p>
+            <div class="logo-carousel-wrapper">
+              <div class="logo-carousel-track">
+                <!-- Track 1 (Right to Left) - Set 1 -->
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO PUMA.png" alt="Puma"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-FORWAYS.png" alt="ForWays"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-RESERVA AGOSTINI.png" alt="Reserva Agostini"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/Palmeiras_logo.svg.png" alt="Palmeiras"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-OHMORI.png" alt="Ohmori"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO JUMP.png" alt="Jump"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO BASE DO ECOMERCEE.png" alt="Base do E-commerce"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/Giraffas_logo.svg.png" alt="Giraffas"></div>
+                <!-- Track 1 - Set 2 -->
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO PUMA.png" alt="Puma"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-FORWAYS.png" alt="ForWays"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-RESERVA AGOSTINI.png" alt="Reserva Agostini"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/Palmeiras_logo.svg.png" alt="Palmeiras"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-OHMORI.png" alt="Ohmori"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO JUMP.png" alt="Jump"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO BASE DO ECOMERCEE.png" alt="Base do E-commerce"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/Giraffas_logo.svg.png" alt="Giraffas"></div>
+              </div>
+              <div class="logo-carousel-track reverse">
+                <!-- Track 2 (Left to Right) - Set 1 -->
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO- HESTIA.png" alt="Hestia"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO PATRICIA NEVES.png" alt="Patricia Neves"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-A PORTUGUESA.png" alt="A Portuguesa"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-AS.png" alt="AS"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-ASCEMARKETING.png" alt="ASCE Marketing"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-AZZAZ.png" alt="Azzaz"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-ECOMBOOST.png" alt="EcomBoost"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO_ALINE ALBANO.png" alt="Aline Albano"></div>
+                <!-- Track 2 - Set 2 -->
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO- HESTIA.png" alt="Hestia"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO PATRICIA NEVES.png" alt="Patricia Neves"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-A PORTUGUESA.png" alt="A Portuguesa"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-AS.png" alt="AS"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-ASCEMARKETING.png" alt="ASCE Marketing"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-AZZAZ.png" alt="Azzaz"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO-ECOMBOOST.png" alt="EcomBoost"></div>
+                <div class="logo-slide"><img src="LOGOS CASES/LOGO_ALINE ALBANO.png" alt="Aline Albano"></div>
+              </div>
+            </div>
+            <p class="frase-impacto">"Não criamos marcas. Revelamos o que já existe."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATO 2: A AULA -->
+    <section class="ato" id="ato-2" data-nome="ATO 2 / A AULA (SLIDES 3-10)">
+      
+      <!-- Slide 3 -->
+      <div class="slide animate-up">
+        <h2>O Funil de Branding</h2>
+        <p class="subtitle">Toda estratégia começa aqui. Sem entender onde você está no funil, qualquer conteúdo compete por atenção sem destino.</p>
+        
+        <div class="grid-2" style="align-items: center; gap: 4rem;">
+          <div class="concentric-container">
+            <div class="concentric-funnel">
+              <div class="ring r-indicacao">INDICAÇÃO<div class="tooltip">UGC · Reviews — Prova social e referral</div></div>
+              <div class="ring r-consciencia">CONSCIÊNCIA<div class="tooltip">Reels · Carrossel — Alcance máximo</div></div>
+              <div class="ring r-consideracao">CONSIDERAÇÃO<div class="tooltip">Cases · Provas — Comparação e diferencial</div></div>
+              <div class="ring r-retencao">RETENÇÃO<div class="tooltip">Stories · DMs — Pós-venda e comunidade</div></div>
+              <div class="ring r-compra">COMPRA<div class="tooltip">CTA direto — Oferta e urgência</div></div>
+            </div>
+            <div class="box-destaque" style="margin-top: 2rem; border-left: 4px solid var(--laranja); background: rgba(224, 90, 28, 0.1); padding: 1.5rem; text-align: left;">
+              <p style="font-size: 0.95rem;">"Nenhum outro canal atua nas 5 etapas ao mesmo tempo. Google Ads, e-mail, mídia paga: cada um opera em estágios específicos. A rede social é o único canal completo."</p>
+            </div>
+          </div>
+          
+          <div class="funil-cards-right">
+            <div class="funil-card-item">
+              <h4>01 · Consciência</h4>
+              <p style="font-size: 0.9rem; color: var(--branco-suave);">Atrai desconhecidos para o ecossistema. Alcance máximo, edutainment, topo de funil.</p>
+            </div>
+            <div class="funil-card-item">
+              <h4>02 · Consideração</h4>
+              <p style="font-size: 0.9rem; color: var(--branco-suave);">Mostra diferenciais e prova social. Conteúdo de comparação, cases, credencial.</p>
+            </div>
+            <div class="funil-card-item">
+              <h4>03 · Compra</h4>
+              <p style="font-size: 0.9rem; color: var(--branco-suave);">Ofertas diretas, CTAs claros, urgência. Conteúdo com intenção de conversão.</p>
+            </div>
+            <div class="funil-card-item">
+              <h4>04 · Retenção</h4>
+              <p style="font-size: 0.9rem; color: var(--branco-suave);">Ponto de contato com cliente atual. Lembrar de você, aprofundar relacionamento.</p>
+            </div>
+            <div class="funil-card-item">
+              <h4>05 · Indicação</h4>
+              <p style="font-size: 0.9rem; color: var(--branco-suave);">Estimula quem comprou a indicar. Comunidade, prova social orgânica.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="slide animate-up">
+        <h2>Por que Orgânico?</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag">MÍDIA PAGA</span>
+            <div class="grafico-wrapper">
+              <svg class="svg-grafico" viewBox="0 0 100 50">
+                <path class="svg-path" d="M 0 45 L 80 45" stroke="var(--laranja)" />
+                <path class="svg-path-dashed" d="M 20 45 L 80 10 L 80 45" />
+                <circle class="svg-dot" cx="80" cy="10" r="2" fill="var(--laranja-suave)" />
+              </svg>
+            </div>
+            <p class="grafico-label">Aluguel — quando o orçamento para, o resultado some.</p>
+          </div>
+          <div class="card">
+            <span class="tag">RECEITA ORGÂNICA</span>
+            <div class="grafico-wrapper">
+              <svg class="svg-grafico" viewBox="0 0 100 50">
+                <path class="svg-path" d="M 0 45 Q 60 45 90 5" stroke="var(--laranja)" />
+                <circle class="svg-dot" cx="90" cy="5" r="2" fill="var(--laranja)" />
+              </svg>
+            </div>
+            <p class="grafico-label">Patrimônio — um post de hoje pode gerar leads por anos.</p>
+          </div>
+        </div>
+        <div class="box-destaque" style="text-align: center; border-left: none; border-bottom: 4px solid var(--laranja);">
+          <p class="frase-impacto" style="font-size: 2rem;">"O esforço não muda. O resultado, sim."</p>
+        </div>
+      </div>
+
+      <!-- Slide 5 -->
+      <div class="slide animate-up">
+        <span class="tag">PILAR 01</span>
+        <h2>Lacuna de Posicionamento</h2>
+        <p class="subtitle">Posicionamento é o espaço único que você encontra no mercado, na interseção de três forças. Sem ele, seu conteúdo compete por atenção sem diferenciação.</p>
+        
+        <div class="grid-2" style="align-items: center; margin-top: 3rem;">
+          <div class="venn-container">
+            <div class="venn-circle venn-1">VOCÊ / MARCA<br><span style="font-size: 0.7rem; font-weight: 300; opacity: 0.8; margin-top: 4px;">História, atributos únicos, trajetória</span></div>
+            <div class="venn-circle venn-2">MERCADO<br><span style="font-size: 0.7rem; font-weight: 300; opacity: 0.8; margin-top: 4px;">Produto, setor, concorrência</span></div>
+            <div class="venn-circle venn-3">SOCIEDADE<br><span style="font-size: 0.7rem; font-weight: 300; opacity: 0.8; margin-top: 4px;">Cultura, oportunidade sociocultural</span></div>
+            <div class="venn-center">LACUNA<br>ÚNICA<br><span style="font-size: 0.6rem; font-weight: normal; margin-top: 5px;">O espaço único que ninguém mais ocupa</span></div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="funil-card-item" style="border-left-color: var(--laranja);">
+              <h4>Você + Mercado = Autenticidade</h4>
+              <p style="font-size: 0.9rem; color: var(--branco-suave);">Sua história tem contexto de negócio. Não é só pessoal: é relevante para quem está no jogo.</p>
+            </div>
+            <div class="funil-card-item" style="border-left-color: var(--laranja);">
+              <h4>Mercado + Sociedade = Timing</h4>
+              <p style="font-size: 0.9rem; color: var(--branco-suave);">O problema que você resolve tem urgência cultural. O mercado e a sociedade criam o momento certo.</p>
+            </div>
+            <div class="funil-card-item" style="border-left-color: var(--laranja);">
+              <h4>Você + Sociedade = Relevância</h4>
+              <p style="font-size: 0.9rem; color: var(--branco-suave);">Sua trajetória ressoa com o que o mundo está vivendo. Credencial que vai além do mercado.</p>
+            </div>
+            <div class="funil-card-item" style="border-left-color: var(--laranja); background: rgba(224,90,28,0.1);">
+              <h4>Os três juntos = Lacuna única</h4>
+              <p style="font-size: 0.9rem; color: var(--branco-suave);">Um posicionamento que ninguém mais pode ocupar. Sem os três, existe conteúdo. Não existe diferenciação.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-destaque" style="width: 100%; border-radius: 8px;">
+          <p>"Sem posicionamento claro, a audiência não tem motivo racional para seguir você e não o concorrente. A lacuna é o único lugar onde você não compete por preço de atenção."</p>
+        </div>
+      </div>
+
+      <!-- Slide 6 -->
+      <div class="slide animate-up">
+        <span class="tag">PILAR 02</span>
+        <h2>Formato de Conteúdo</h2>
+        <p class="subtitle">Todo conteúdo tem três dimensões: o que você fala, como você fala, e como você se expressa visualmente.</p>
+        
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="color: var(--laranja);">01 · Tema</h3>
+            <p>Sobre o que você fala. Sua linha editorial principal e assuntos de domínio.</p>
+          </div>
+          <div class="card">
+            <h3 style="color: var(--laranja);">02 · Abordagem</h3>
+            <p>O ângulo, o ponto de vista que é só seu. Como você ataca o tema.</p>
+          </div>
+          <div class="card">
+            <h3 style="color: var(--laranja);">03 · Formato</h3>
+            <p>Texto, carrossel, vídeo, live. A embalagem visual e estética do conteúdo.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+          <h4 style="margin-bottom: 1rem; color: var(--branco); font-size: 1.2rem;">3 rotas de diferenciação visualizadas:</h4>
+          <div class="caminhos-grid">
+            <div class="caminho-rota animate-up">
+              <div class="caminho-passo highlight">Tema Único</div>
+              <div class="caminho-seta">➔</div>
+              <div class="caminho-passo">Abordagem Comum</div>
+              <div class="caminho-seta">➔</div>
+              <div class="caminho-passo">Formato Comum</div>
+            </div>
+            <div class="caminho-rota animate-up delay-1">
+              <div class="caminho-passo">Tema Comum</div>
+              <div class="caminho-seta">➔</div>
+              <div class="caminho-passo highlight">Abordagem Única</div>
+              <div class="caminho-seta">➔</div>
+              <div class="caminho-passo">Formato Comum</div>
+            </div>
+            <div class="caminho-rota animate-up delay-2">
+              <div class="caminho-passo">Tema Comum</div>
+              <div class="caminho-seta">➔</div>
+              <div class="caminho-passo">Abordagem Comum</div>
+              <div class="caminho-seta">➔</div>
+              <div class="caminho-passo highlight">Formato Único</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="box-destaque" style="background: transparent; border-left: none; text-align: center;">
+          <p class="destaque-laranja" style="font-weight: bold; font-style: normal; font-family: var(--fonte-label);">Regra: 1 diferencial genuíno já basta para se destacar. O erro mais comum é tentar ser original em tudo.</p>
+        </div>
+      </div>
+
+      <!-- Slide 7 -->
+      <div class="slide animate-up">
+        <span class="tag">PILAR 03</span>
+        <h2>Distribuição Multicanal</h2>
+        <p class="subtitle">Nem todo conteúdo fala com o mesmo nível de audiência.</p>
+        
+        <div class="grid-2" style="align-items: center; margin-top: 3rem; gap: 4rem;">
+          <div class="funil-lateral animate-up">
+            <div class="funil-layer fl-topo">
+              TOPO DE FUNIL
+              <span style="font-size: 0.7rem; font-weight: normal; margin-top: 5px; color: rgba(0,0,0,0.6);">Atrair audiência fria</span>
+            </div>
+            <div class="funil-layer fl-meio">
+              MEIO DE FUNIL
+              <span style="font-size: 0.7rem; font-weight: normal; margin-top: 5px; color: rgba(0,0,0,0.6);">Educar audiência morna</span>
+            </div>
+            <div class="funil-layer fl-fundo">
+              FUNDO
+              <span style="font-size: 0.7rem; font-weight: normal; margin-top: 5px; color: rgba(255,255,255,0.7);">Converter quentes</span>
+            </div>
+          </div>
+          <div class="barras-container" style="margin-top: 0;">
+            <div class="barra-item">
+              <div class="barra-header">
+                <span class="barra-titulo"><span class="counter-val" data-target="60" data-delay="0">0%</span> — Descoberta (Não seguidor)</span>
+                <span class="barra-desc">A pessoa se interessa pelo ASSUNTO. Alcance máximo.</span>
+              </div>
+              <div class="barra-bg"><div class="barra-fill" data-width="60"></div></div>
+            </div>
+            <div class="barra-item">
+              <div class="barra-header">
+                <span class="barra-titulo"><span class="counter-val" data-target="30" data-delay="200">0%</span> — Autoridade (Seguidor)</span>
+                <span class="barra-desc">A pessoa se interessa pelo QUE VOCÊ FAZ. Profundidade.</span>
+              </div>
+              <div class="barra-bg"><div class="barra-fill" data-width="30"></div></div>
+            </div>
+            <div class="barra-item">
+              <div class="barra-header">
+                <span class="barra-titulo"><span class="counter-val" data-target="10" data-delay="400">0%</span> — Fã / Comunidade (Comprador)</span>
+                <span class="barra-desc">A pessoa se interessa por QUEM VOCÊ É. Cultura.</span>
+              </div>
+              <div class="barra-bg"><div class="barra-fill" data-width="10"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alerta-erro" style="border-left: 4px solid #ff4444; background: rgba(255, 50, 50, 0.1); padding: 1.5rem; border-radius: 8px;">
+          <span class="tag" style="color: #ff4444; margin-bottom: 1rem; display: inline-block;">ERRO MAIS COMUM</span>
+          <p style="color: #ffaaaa; font-size: 1.1rem; font-style: italic;">"Começar produzendo conteúdo pelo nível 3 — 'quem somos', bastidores, cultura — antes de ter provado que tem algo relevante a dizer. A audiência ainda não se importa com quem você é."</p>
+        </div>
+        
+        <div style="margin-top: 3rem; display: flex; flex-direction: column; align-items: center;">
+          <div style="width: 100%; height: 16px; border-radius: 8px; overflow: hidden; display: flex;">
+            <div style="width: 60%; background: var(--laranja);"></div>
+            <div style="width: 30%; background: var(--cinza-claro); background-color: #888;"></div>
+            <div style="width: 10%; background: var(--cinza-escuro);"></div>
+          </div>
+          <p style="margin-top: 1rem; font-family: var(--fonte-label); color: var(--branco-suave); text-align: center;">A maioria das marcas inverte essa proporção: fala de quem é antes de provar que tem algo relevante a dizer.</p>
+        </div>
+      </div>
+
+      <!-- Slide 8 -->
+      <div class="slide animate-up">
+        <span class="tag">PILAR 04</span>
+        <h2>Geração de Demanda</h2>
+        <p class="subtitle">Audiência sem funil de receita é alcance sem destino.</p>
+
+        <table class="tabela-funil">
+          <tr>
+            <td><strong>Estágio 1</strong></td>
+            <td>Site / Landing Page</td>
+            <td><strong>Métrica: CTR</strong><br><span style="font-size: 0.8rem; color: var(--branco-suave);">Taxa de cliques (Quem viu e se interessou)</span></td>
+            <td>Meta diária de visitas</td>
+          </tr>
+          <tr>
+            <td><strong>Estágio 2</strong></td>
+            <td>Formulário de Interesse</td>
+            <td><strong>Métrica: Conversão</strong><br><span style="font-size: 0.8rem; color: var(--branco-suave);">Proporção de visitas que viraram cadastro</span></td>
+            <td>Meta mensal %</td>
+          </tr>
+          <tr>
+            <td><strong>Estágio 3</strong></td>
+            <td>Checkout / Inscrição</td>
+            <td><strong>Métrica: MQL</strong><br><span style="font-size: 0.8rem; color: var(--branco-suave);">Lead Qualificado (Possui perfil e intenção de compra)</span></td>
+            <td>SLA de qualificação<br><span style="font-size: 0.8rem; color: var(--branco-suave);">Tempo máximo para o filtro</span></td>
+          </tr>
+          <tr>
+            <td><strong>Estágio 4</strong></td>
+            <td>Contato Comercial</td>
+            <td><strong>Métrica: CAC</strong><br><span style="font-size: 0.8rem; color: var(--branco-suave);">Custo de Aquisição (Quanto custou cada cliente pago)</span></td>
+            <td>SLA de contato<br><span style="font-size: 0.8rem; color: var(--branco-suave);">Tempo máximo para o vendedor abordar</span></td>
+          </tr>
+        </table>
+
+        <p style="text-align: center; margin: 2rem 0; font-size: 1.2rem; font-style: italic;">
+          "Rede social sem funil de receita é conteúdo sem destino. Sem métricas e SLA, é passatempo estratégico."
+        </p>
+
+        <div class="box-destaque">
+          <p>Na Legado, o funil de demanda é ativado pelo Evento Âncora — um momento presencial que converte audiência em matrícula, venda ou contrato em 90 dias.</p>
+        </div>
+      </div>
+
+      <!-- Slide 9 -->
+      <div class="slide animate-up">
+        <span class="tag">PILAR 05</span>
+        <h2>Sistema Operacional</h2>
+        <p class="subtitle">Conteúdo produzido por inspiração não escala. Um sistema operacional tem time, rituais, metas e dados.</p>
+
+        <div class="nimo-engine">
+          <div class="nimo-module animate-up">
+            <div class="nimo-letter">N</div>
+            <div class="nimo-title">Número / Meta</div>
+            <div class="nimo-desc">A métrica que orienta toda a operação. O ponto de chegada.</div>
+          </div>
+          <div class="nimo-module animate-up delay-1">
+            <div class="nimo-letter">I</div>
+            <div class="nimo-title">Inputs</div>
+            <div class="nimo-desc">O volume de esforço necessário (reuniões, posts) para bater o Número.</div>
+          </div>
+          <div class="nimo-module animate-up delay-2">
+            <div class="nimo-letter">M</div>
+            <div class="nimo-title">Máquina</div>
+            <div class="nimo-desc">Processos, scripts e playbooks que garantem execução sem depender de talento bruto.</div>
+          </div>
+          <div class="nimo-module animate-up delay-3">
+            <div class="nimo-letter">O</div>
+            <div class="nimo-title">Operador</div>
+            <div class="nimo-desc">A pessoa treinada para rodar a Máquina com disciplina diária.</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items: stretch;">
+          <div style="display: flex; flex-direction: column; justify-content: center;">
+            <h4 style="font-size: 1.2rem;">Time mínimo necessário:</h4>
+            <ul class="hierarquia-lista">
+              <li>Coordenador / Estrategista</li>
+              <li>Social Media</li>
+              <li>Editor de Vídeo</li>
+              <li>Designer</li>
+            </ul>
+          </div>
+          <div class="box-destaque" style="margin-top: 0; display: flex; align-items: center;">
+            <p>A Consultoria de Legado é o Coordenador do seu sistema. A gente bate o bumbo, cobra execução e garante que todos estejam alinhados com o posicionamento.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 10 -->
+      <div class="slide animate-up">
+        <span class="tag">PILAR 06</span>
+        <h2>Narrativa Cíclica</h2>
+        <p class="subtitle">Toda onda em rede social é cíclica. Crescimento sustentável funciona em ciclos planejados de 3 a 6 meses.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4 style="text-align: center; margin-bottom: 1rem; color: #ffaaaa;">PADRÃO ERRADO: Pico e Queda</h4>
+            <svg class="grafico-ciclo" viewBox="0 0 200 100">
+              <path class="path-errado" d="M 10 90 L 50 20 L 70 80 L 120 10 L 150 90 L 190 80" />
+              <circle cx="10" cy="90" r="3" class="dot-errado" />
+              <circle cx="50" cy="20" r="3" class="dot-errado" />
+              <circle cx="70" cy="80" r="3" class="dot-errado" />
+              <circle cx="120" cy="10" r="3" class="dot-errado" />
+              <circle cx="150" cy="90" r="3" class="dot-errado" />
+              <circle cx="190" cy="80" r="3" class="dot-errado" />
+            </svg>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem;"><strong>Quem não entende os ciclos:</strong> entra em pânico na regressão. Muda tudo quando deveria consolidar.</p>
+          </div>
+          <div class="card" style="border-color: var(--laranja);">
+            <h4 style="text-align: center; margin-bottom: 1rem; color: var(--laranja);">PADRÃO CORRETO: Crescimento Cíclico</h4>
+            <svg class="grafico-ciclo" viewBox="0 0 200 100">
+              <path class="path-certo" d="M 10 90 L 40 40 L 60 50 L 100 20 L 120 30 L 160 10 L 180 20 L 190 5" />
+              <circle cx="10" cy="90" r="3" class="dot-certo" />
+              <circle cx="40" cy="40" r="3" class="dot-certo" />
+              <circle cx="60" cy="50" r="3" class="dot-certo" />
+              <circle cx="100" cy="20" r="3" class="dot-certo" />
+              <circle cx="120" cy="30" r="3" class="dot-certo" />
+              <circle cx="160" cy="10" r="3" class="dot-certo" />
+              <circle cx="180" cy="20" r="3" class="dot-certo" />
+              <circle cx="190" cy="5" r="3" class="dot-certo" />
+            </svg>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem;"><strong>Quem entende os ciclos:</strong> planeja a regressão. Usa o pico para se preparar. Cada queda é a fundação do próximo avanço.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ATO 3: APLICAÇÃO E CASES -->
+    <section class="ato" id="ato-3" data-nome="ATO 3 / APLICAÇÃO E CASES (SLIDES 11-13)">
+      
+      <!-- Slide 11 - Aplicação Prática -->
+      <div class="slide animate-up">
+        <span class="tag">APLICAÇÃO PRÁTICA</span>
+        <h2>Agora vamos fazer isso com você.</h2>
+        <p class="subtitle">Posicionamento não é teoria. É uma conversa.<br>Responda as perguntas abaixo e veja sua lacuna aparecer.</p>
+
+        <div class="quiz-container" id="quizContainer">
+          
+          <div class="quiz-step active" id="step1">
+            <div class="quiz-question">1. Você sente que o mercado te enxerga do tamanho que você realmente é?</div>
+            <div class="quiz-slider-container">
+              <input type="range" min="1" max="10" value="5" class="quiz-range" id="range1">
+              <div class="quiz-labels">
+                <span>Completamente Invisível</span>
+                <span>Exatamente do Meu Tamanho</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-step" id="step2">
+            <div class="quiz-question">2. O que você faz que nenhum concorrente faz — mas que ainda não virou argumento de venda?</div>
+            <div class="quiz-slider-container">
+              <input type="range" min="1" max="10" value="5" class="quiz-range" id="range2">
+              <div class="quiz-labels">
+                <span>Não consigo explicar em uma frase</span>
+                <span>Já é o nosso slogan principal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-step" id="step3">
+            <div class="quiz-question">3. Você já perdeu um cliente ou oportunidade para um concorrente que você sabia que entregava menos?</div>
+            <div class="quiz-slider-container">
+              <input type="range" min="1" max="10" value="5" class="quiz-range" id="range3">
+              <div class="quiz-labels">
+                <span>Perco frequentemente por preço</span>
+                <span>Nunca acontece, fecho sempre</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="box-destaque quiz-result" id="quizResult" style="width: 100%; text-align: center; border-radius: 8px;">
+            <h3 style="font-size: 1.5rem; color: var(--laranja); margin-bottom: 1rem;">"Se você posicionou os marcadores mais à esquerda — você tem uma lacuna de posicionamento."</h3>
+            <p style="font-style: normal;">Não é fraqueza. É o problema mais comum em empresas que são boas no que fazem. E é exatamente o que a Revelação de Marca resolve.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 12 - Cases -->
+      <div class="slide animate-up" id="slide-12">
+        <h2>Esse sistema aplicado na prática.</h2>
+        <p class="subtitle">Não falamos de teoria. Falamos do que já fizemos.</p>
+
+        <div class="grid-3">
+          <!-- Case 1 -->
+          <div class="card case-card">
+            <span class="case-setor">Educação</span>
+            <h3 style="margin-bottom: 1.5rem;"><img src="LOGOS CASES/LOGO-OHMORI.png" alt="Ohmori" style="max-height: 40px;"></h3>
+            <div class="case-item">
+              <strong>Problema:</strong>
+              <p>Método excelente, matrículas travadas. Perdia para concorrentes maiores.</p>
+            </div>
+            <div class="case-item">
+              <strong>O que a Legado fez:</strong>
+              <p>Revelou a lacuna de posicionamento. Criou categoria própria — cursinho humanizado, sem militarização.</p>
+            </div>
+            <div class="case-item">
+              <strong>Resultado:</strong>
+              <p style="color: var(--laranja); font-weight: bold;">Crescimento avassalador de matrículas. Reportagem no Jornal Nacional.</p>
+            </div>
+          </div>
+
+          <!-- Case 2 -->
+          <div class="card case-card">
+            <span class="case-setor">Assessoria Esportiva</span>
+            <h3 style="margin-bottom: 1.5rem;"><img src="LOGOS CASES/LOGO-FORWAYS.png" alt="ForWays" style="max-height: 40px;"></h3>
+            <div class="case-item">
+              <strong>Problema:</strong>
+              <p>Marca confusa, sem método claro, sem posicionamento definido.</p>
+            </div>
+            <div class="case-item">
+              <strong>O que a Legado fez:</strong>
+              <p>Novo nome, novo método, nova identidade. Evento âncora estruturado como motor de matrículas.</p>
+            </div>
+            <div class="case-item">
+              <strong>Resultado:</strong>
+              <p style="color: var(--laranja); font-weight: bold;">Lançamento da nova marca com evento presencial estruturado.</p>
+            </div>
+          </div>
+
+          <!-- Case 3 -->
+          <div class="card case-card">
+            <span class="case-setor">Café Especial</span>
+            <h3 style="margin-bottom: 1.5rem;"><img src="LOGOS CASES/LOGO-RESERVA AGOSTINI.png" alt="Reserva Agostini" style="max-height: 40px;"></h3>
+            <div class="case-item">
+              <strong>Problema:</strong>
+              <p>Produto diferenciado sem identidade de marca. Entrada no mercado sem estratégia.</p>
+            </div>
+            <div class="case-item">
+              <strong>O que a Legado fez:</strong>
+              <p>Revelação de Marca + identidade visual + plano de lançamento com evento âncora — A Primeira Xícara.</p>
+            </div>
+            <div class="case-item">
+              <strong>Resultado:</strong>
+              <p style="color: var(--laranja); font-weight: bold;">Lançamento estruturado com estratégia clara de 90 dias de aquisição.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 13 - O Método -->
+      <div class="slide animate-up">
+        <span class="tag">NOSSO MÉTODO</span>
+        <h2>A Revelação de Marca</h2>
+        <p class="subtitle">Não é consultoria. É uma imersão. Em 3h30 extraímos o que está preso na sua cabeça e transformamos em posicionamento claro.</p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot">1</div>
+            <div class="timeline-content">
+              <span class="timeline-prazo">Semana 1-2</span>
+              <h4>Diagnóstico</h4>
+              <p>Pré-imersão com materiais do cliente. Sessão presencial de 3h30.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot">2</div>
+            <div class="timeline-content">
+              <span class="timeline-prazo">Semana 2-5</span>
+              <h4>Análise e Síntese</h4>
+              <p>20 dias de análise profunda. Check-in intermediário com insight revelado.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot">3</div>
+            <div class="timeline-content">
+              <span class="timeline-prazo">Semana 6</span>
+              <h4>Brand System</h4>
+              <p>Documento estratégico completo + refresh visual. Reunião de apresentação.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot">4</div>
+            <div class="timeline-content">
+              <span class="timeline-prazo">Mês 2 em diante</span>
+              <h4>Consultoria</h4>
+              <p>6 meses executando o mapa com acompanhamento real.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-destaque" style="border-left: 4px solid var(--laranja-suave); background: rgba(196, 114, 74, 0.1);">
+          <p>"O Brand System não é um manual de identidade visual. É o manual de instruções da sua marca — quem ela é, o que a torna única, para quem existe, e como deve se comunicar com o mundo."</p>
+        </div>
+
+        <div class="brand-system-grid">
+          <div class="bs-item">
+            <h5>Essência da Marca</h5>
+            <p>Propósito, Visão, Valores, Arquétipos</p>
+          </div>
+          <div class="bs-item delay-1">
+            <h5>Território</h5>
+            <p>Posicionamento único, Proposta de Valor</p>
+          </div>
+          <div class="bs-item delay-2">
+            <h5>Elementos Essenciais</h5>
+            <p>Bandeira, Recorte, Prova</p>
+          </div>
+          <div class="bs-item delay-3">
+            <h5>Expressão</h5>
+            <p>Tom de voz, Pilares de conteúdo, Diretrizes visuais</p>
+          </div>
+          <div class="bs-item delay-4">
+            <h5>Plano de Ativação</h5>
+            <p>Evento âncora, Ativos críticos</p>
+          </div>
+          <div class="bs-item delay-4">
+            <h5>Roadmap de 180 dias</h5>
+            <p>Mês a mês com métricas</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ATO 4: ENTREGA E PROPOSTA -->
+    <section class="ato" id="ato-4" data-nome="ATO 4 / ENTREGA E PROPOSTA (SLIDES 13B-17)">
+      
+      <!-- Slide 13B -->
+      <div class="slide animate-up">
+        <span class="tag">ENTREGA REAL</span>
+        <h2>O que muda na sua empresa ao final da jornada.</h2>
+        <p class="subtitle">Não é um documento. É uma transformação em quatro dimensões.</p>
+
+        <div class="grid-2x2">
+          <!-- Card 1 -->
+          <div class="card-entrega animate-up delay-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <h3 style="font-size: 1.2rem;">Você sabe o que dizer — em qualquer sala.</h3>
+            <p style="font-size: 0.9rem; color: var(--branco-suave);">Discurso de vendas, elevator pitch, bio, proposta comercial. Tudo alinhado com o que realmente te diferencia. Você para de improvisar e começa a converter.</p>
+            <span class="tags-laranja">Tagline • Elevator pitch • Statement de posicionamento • Bio</span>
+          </div>
+          <!-- Card 2 -->
+          <div class="card-entrega animate-up delay-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <h3 style="font-size: 1.2rem;">Sua marca parece do tamanho que você realmente é.</h3>
+            <p style="font-size: 0.9rem; color: var(--branco-suave);">Refresh visual alinhado ao novo posicionamento. Identidade que comunica antes de você abrir a boca. O mercado para de te comparar com quem não merece.</p>
+            <span class="tags-laranja">Identidade visual • Paleta • Tipografia • Aplicações</span>
+          </div>
+          <!-- Card 3 -->
+          <div class="card-entrega animate-up delay-3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+            <h3 style="font-size: 1.2rem;">Você tem um plano. Não uma intenção.</h3>
+            <p style="font-size: 0.9rem; color: var(--branco-suave);">Roadmap de 180 dias com evento âncora definido, ativos críticos mapeados e métricas claras. Cada mês tem um foco, um projeto e um resultado esperado.</p>
+            <span class="tags-laranja">Roadmap 180 dias • Evento âncora • Ativos críticos • Métricas</span>
+          </div>
+          <!-- Card 4 -->
+          <div class="card-entrega animate-up delay-4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            <h3 style="font-size: 1.2rem;">Você para de competir por preço.</h3>
+            <p style="font-size: 0.9rem; color: var(--branco-suave);">Com posicionamento claro, o cliente que chega já entende o valor antes de ver o número. Ticket médio sobe, ciclo de vendas cai, retenção aumenta. A marca vira ativo financeiro.</p>
+            <span class="tags-laranja">Ticket médio • Retenção • Indicação • Receita previsível</span>
+          </div>
+        </div>
+
+        <div class="box-destaque animate-up" style="margin-top: 3rem; background: var(--laranja); color: var(--preto); border-left: none; text-align: center; border-radius: 8px;">
+          <p style="color: var(--preto); font-weight: 600;">Essas quatro entregas não existem separadas. Elas são o resultado de um único processo: revelar o que sua empresa já é — e fazer o mercado enxergar isso.</p>
+        </div>
+      </div>
+
+      <!-- Slide 13C -->
+      <div class="slide animate-up">
+        <span class="tag">INVESTIMENTO</span>
+        <h2>Como funciona a jornada.</h2>
+        <p class="subtitle">Você não está comprando dois produtos separados. Está entrando numa transformação com dois momentos.</p>
+
+        <div class="jornada-container">
+          <!-- Bloco 1 -->
+          <div class="jornada-block fase-1 animate-up">
+            <div class="badge-top laranja">ENTRADA — 40% do valor total</div>
+            <h3>Fase 01 · Revelação de Marca</h3>
+            <p style="font-size: 1.1rem; color: var(--branco-suave);">Imersão estratégica de ~45 dias. A fundação completa da marca.</p>
+            <div class="lista-horizontal">
+              <span>Diagnóstico</span>
+              <span>Imersão presencial 3h30</span>
+              <span>Brand System</span>
+              <span>Refresh visual</span>
+              <span>Roadmap 180 dias</span>
+            </div>
+            <div class="duracao">~45 dias</div>
+          </div>
+
+          <!-- Linha -->
+          <div class="linha-conectora animate-up delay-1">
+            <div class="linha-vertical"></div>
+            <span style="font-family: var(--fonte-label); font-size: 0.9rem; color: var(--laranja);">Com a fundação pronta, começa a execução.</span>
+          </div>
+
+          <!-- Bloco 2 -->
+          <div class="jornada-block fase-2 animate-up delay-2">
+            <div class="badge-top cinza">60% RESTANTE — diluído em 6 parcelas mensais</div>
+            <h3>Fase 02 · Consultoria de Legado</h3>
+            <p style="font-size: 1.1rem; color: var(--branco-suave);">Acompanhamento estratégico de 6 meses para implementar o mapa.</p>
+            <div class="lista-horizontal">
+              <span>Reuniões quinzenais</span>
+              <span>Alinhamento de equipe</span>
+              <span>Canal direto WhatsApp</span>
+              <span>Documento vivo de tasks</span>
+              <span>Relatório final</span>
+            </div>
+            <div class="duracao">6 meses</div>
+          </div>
+        </div>
+      </div>
+
+
+      
+      <!-- Slide 14 -->
+      <div class="slide slide-ponte animate-up">
+        <h2>Você acabou de ver o mapa. Agora precisa de alguém para percorrer junto.</h2>
+        <p class="subtitle" style="font-size: 1.6rem;">A Legado não entrega só estratégia. Entrega execução acompanhada.</p>
+      </div>
+
+      <!-- Slide 15 -->
+      <div class="slide animate-up">
+        <span class="tag">FASE 01</span>
+        <h2>Revelação de Marca</h2>
+        <p class="subtitle">O pilar 1 resolvido em profundidade. A fundação de tudo.</p>
+
+        <div class="proposta-grid">
+          <div>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Imersão estratégica de ~45 dias onde co-criamos o Brand System Empresarial — o mapa completo da sua marca.</p>
+            <div class="proposta-meta">
+              <div class="meta-item">
+                <span>Duração</span>
+                <strong>~45 dias</strong>
+              </div>
+              <div class="meta-item">
+                <span>Investimento</span>
+                <strong>R$ 9.997</strong>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom: 1.5rem; font-size: 1.2rem;">O que você recebe:</h4>
+            <ul class="proposta-lista">
+              <li>Diagnóstico profundo e Terapia de Marca</li>
+              <li>Sessão de imersão estratégica presencial (3h30)</li>
+              <li>Brand System Empresarial completo</li>
+              <li>Refresh visual da identidade</li>
+              <li>Roadmap de 180 dias com evento âncora definido</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 16 -->
+      <div class="slide animate-up">
+        <span class="tag">FASE 02</span>
+        <h2>Consultoria de Legado</h2>
+        <p class="subtitle">O Sistema Operacional funcionando. A gente é o coordenador do seu time.</p>
+
+        <div class="proposta-grid">
+          <div>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Acompanhamento prático de 6 meses para implementar o mapa, com encontros quinzenais e suporte contínuo.</p>
+            <div class="proposta-meta">
+              <div class="meta-item">
+                <span>Duração</span>
+                <strong>3 a 6 meses</strong>
+              </div>
+              <div class="meta-item">
+                <span>Investimento</span>
+                <strong>R$ 1.789/mês</strong>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom: 1.5rem; font-size: 1.2rem;">O que você recebe:</h4>
+            <ul class="proposta-lista">
+              <li>Reuniões quinzenais de acompanhamento estratégico</li>
+              <li>Alinhamento de toda equipe contratada (social, tráfego, comercial)</li>
+              <li>Canal direto WhatsApp — retorno em até 24h úteis</li>
+              <li>Documento vivo de tasks atualizado toda semana</li>
+              <li>Relatório de resultados ao final dos 6 meses</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Slide 17 - Investimento Clean -->
+      <div class="slide animate-up">
+        <span class="tag">INVESTIMENTO COMPLETO</span>
+        <h2>O investimento na jornada completa.</h2>
+
+        <div class="clean-pricing-grid">
+          <!-- Somente Revelação -->
+          <div class="clean-pricing-card animate-up delay-1">
+            <h3>Somente Revelação</h3>
+            <p class="desc">A fundação estratégica da sua marca para você executar com seu time.</p>
+            <div class="divisor"></div>
+            <span style="font-size: 0.8rem; color: var(--branco-suave); font-family: var(--fonte-label);">INVESTIMENTO</span>
+            <div class="valor">R$ 9.997</div>
+          </div>
+          
+          <!-- Jornada Completa -->
+          <div class="clean-pricing-card destaque animate-up delay-2">
+            <div class="badge-recomendado">✦ RECOMENDADO</div>
+            <h3>Jornada Empresarial Completa</h3>
+            <p class="desc">Do posicionamento ao faturamento. Acompanhamento de 3 a 6 meses.</p>
+            <div class="divisor" style="background: rgba(224, 90, 28, 0.2);"></div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <span style="font-size: 0.8rem; color: var(--branco-suave);">Entrada (Revelação)</span>
+              <strong style="font-family: var(--fonte-label);">R$ 9.997</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+              <span style="font-size: 0.8rem; color: var(--branco-suave);">Parcelas</span>
+              <strong style="font-family: var(--fonte-label);">Diluídas na consultoria</strong>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.9rem; color: var(--branco);">Total do Projeto</span>
+              <div class="valor" style="margin: 0;">R$ 15.364</div>
+            </div>
+          </div>
+
+          <!-- À Vista -->
+          <div class="clean-pricing-card animate-up delay-3">
+            <h3>Pagamento À Vista</h3>
+            <p class="desc">Jornada Empresarial Completa com desconto para pagamento único.</p>
+            <div class="divisor"></div>
+            <span style="font-size: 0.8rem; color: var(--branco-suave); font-family: var(--fonte-label);">INVESTIMENTO</span>
+            <div class="valor">R$ 12.000</div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem;" class="animate-up delay-4">
+          <a href="#" class="btn-final">Quero iniciar minha Revelação</a>
+        </div>
+      </div>
+      <!-- Slide 18 -->
+      <div class="slide slide-encerra animate-up">
+        <div class="logo-placeholder"><img src="logo legado.png" alt="Legado Branding" style="max-height: 60px;"></div>
+        <h2>"Empresas boas merecem ser vistas do tamanho que realmente são."</h2>
+        <p class="tagline">Your Brand, Your Legacy.</p>
+        
+        <div class="logo-carousel-wrapper full-width-carousel">
+          <div class="logo-carousel-track">
+            <!-- Track 1 (Right to Left) - Set 1 -->
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO PUMA.png" alt="Puma"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-FORWAYS.png" alt="ForWays"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-RESERVA AGOSTINI.png" alt="Reserva Agostini"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/Palmeiras_logo.svg.png" alt="Palmeiras"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-OHMORI.png" alt="Ohmori"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO JUMP.png" alt="Jump"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO BASE DO ECOMERCEE.png" alt="Base do E-commerce"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/Giraffas_logo.svg.png" alt="Giraffas"></div>
+            <!-- Track 1 - Set 2 -->
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO PUMA.png" alt="Puma"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-FORWAYS.png" alt="ForWays"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-RESERVA AGOSTINI.png" alt="Reserva Agostini"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/Palmeiras_logo.svg.png" alt="Palmeiras"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-OHMORI.png" alt="Ohmori"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO JUMP.png" alt="Jump"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO BASE DO ECOMERCEE.png" alt="Base do E-commerce"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/Giraffas_logo.svg.png" alt="Giraffas"></div>
+          </div>
+          <div class="logo-carousel-track reverse">
+            <!-- Track 2 (Left to Right) - Set 1 -->
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO- HESTIA.png" alt="Hestia"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO PATRICIA NEVES.png" alt="Patricia Neves"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-A PORTUGUESA.png" alt="A Portuguesa"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-AS.png" alt="AS"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-ASCEMARKETING.png" alt="ASCE Marketing"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-AZZAZ.png" alt="Azzaz"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-ECOMBOOST.png" alt="EcomBoost"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO_ALINE ALBANO.png" alt="Aline Albano"></div>
+            <!-- Track 2 - Set 2 -->
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO- HESTIA.png" alt="Hestia"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO PATRICIA NEVES.png" alt="Patricia Neves"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-A PORTUGUESA.png" alt="A Portuguesa"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-AS.png" alt="AS"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-ASCEMARKETING.png" alt="ASCE Marketing"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-AZZAZ.png" alt="Azzaz"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO-ECOMBOOST.png" alt="EcomBoost"></div>
+            <div class="logo-slide"><img src="LOGOS CASES/LOGO_ALINE ALBANO.png" alt="Aline Albano"></div>
+          </div>
+        </div>
+        
+        <div class="contato-links">
+          <a href="#">Kaio Veiga</a>
+          <a href="#">WhatsApp</a>
+          <a href="#">Instagram @okaioveiga</a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <a href="#ato-4" class="cta-flutuante" id="ctaFlutuante">Ver a proposta →</a>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Progress Bar e Indicador de Ato
+      const progressBar = document.getElementById('progressBar');
+      const atoIndicator = document.getElementById('atoIndicator');
+      const atos = document.querySelectorAll('.ato');
+      
+      const updateProgress = () => {
+        const scrollPx = document.documentElement.scrollTop;
+        const winHeightPx = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = `${(scrollPx / winHeightPx) * 100}%`;
+        progressBar.style.width = scrolled;
+
+        // Atualizar Indicador de Ato
+        let currentAtoNome = "ATO 1 / ABERTURA";
+        atos.forEach(ato => {
+          const rect = ato.getBoundingClientRect();
+          // Se o topo do ato estiver acima do meio da tela
+          if(rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+             currentAtoNome = ato.getAttribute('data-nome');
+          }
+        });
+        atoIndicator.innerText = currentAtoNome;
+      };
+
+      window.addEventListener('scroll', updateProgress);
+      updateProgress();
+
+      // 2. Intersection Observer para Animações
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if(!entry.target.classList.contains('in-view')) {
+              entry.target.classList.add('in-view');
+              
+              const counters = entry.target.querySelectorAll('.counter-val');
+              counters.forEach((counter) => {
+                const targetVal = parseInt(counter.getAttribute('data-target'));
+                const delay = parseInt(counter.getAttribute('data-delay')) || 0;
+                setTimeout(() => {
+                  let currentVal = 0;
+                  const interval = setInterval(() => {
+                    currentVal += 1;
+                    counter.innerText = currentVal + '%';
+                    if(currentVal >= targetVal) clearInterval(interval);
+                  }, 1500 / targetVal);
+                }, delay);
+              });
+            }
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.animate-up').forEach(el => {
+        observer.observe(el);
+      });
+
+      // 3. Mostrar CTA Flutuante após o Slide 11 (Aparece nos Cases)
+      const cta = document.getElementById('ctaFlutuante');
+      const slideTrigger = document.getElementById('slide-12'); // Aparece a partir do slide de cases
+      
+      const ctaObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting || entry.boundingClientRect.top < 0) {
+             cta.classList.add('visible');
+          } else {
+             cta.classList.remove('visible');
+          }
+        });
+      }, { threshold: 0 });
+
+      if(slideTrigger) {
+        ctaObserver.observe(slideTrigger);
+      }
+      
+      // Suavizar scroll ao clicar no botão flutuante
+      cta.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      // 4. Quiz Interativo Slide 11
+      const range1 = document.getElementById('range1');
+      const range2 = document.getElementById('range2');
+      const range3 = document.getElementById('range3');
+      const step1 = document.getElementById('step1');
+      const step2 = document.getElementById('step2');
+      const step3 = document.getElementById('step3');
+      const quizResult = document.getElementById('quizResult');
+
+      if (range1 && range2 && range3) {
+        range1.addEventListener('change', () => {
+          step1.classList.add('completed');
+          step1.classList.remove('active');
+          step2.classList.add('active');
+        });
+        
+        range2.addEventListener('change', () => {
+          step2.classList.add('completed');
+          step2.classList.remove('active');
+          step3.classList.add('active');
+        });
+        
+        range3.addEventListener('change', () => {
+          step3.classList.add('completed');
+          step3.classList.remove('active');
+          quizResult.classList.add('visible');
+        });
+      }
+
+      // Background Animado Glow Tracking
+      document.addEventListener('mousemove', (e) => {
+        document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+        document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+      });
+    });
+  </script>
+</body>
+</html>
